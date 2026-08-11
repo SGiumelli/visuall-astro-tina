@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /tina-island/
+
+Sitemap: https://astro-visuall.visuall-demo.ch/sitemap-index.xml

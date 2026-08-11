@@ -10,16 +10,18 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	ogType?: 'website' | 'article';
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, ogType } = Astro.props;
 const config = (await getConfig()).data?.config ?? null;
 ---
 
 <!doctype html>
 <html lang="fr">
 	<head>
-		<BaseHead title={title} description={description} image={image} />
+		<BaseHead title={title} description={description} image={image} siteName={config?.seo?.title ?? undefined} ogType={ogType} />
+		<slot name="head" />
 	</head>
 	<body>
 		<TinaIsland name="global" wrapper={islands.global.wrapper}>
