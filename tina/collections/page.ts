@@ -28,6 +28,21 @@ export const PageCollection: Collection = {
 				"Shown in the browser tab and search results — not on the page itself. To change the heading visitors see at the top of the page, edit the Headline of the page's Hero block (if it has one) in Page Sections below.",
 		},
 		{
+			name: 'description',
+			label: 'Meta Description (SEO)',
+			type: 'string',
+			ui: { component: 'textarea' },
+			description:
+				"Shown in search results and social-media link previews for this page. Falls back to the site-wide Default Meta Description (set in Global Config) when left blank. Aim for 1–2 sentences.",
+		},
+		{
+			name: 'ogImage',
+			label: 'Social Share Image',
+			type: 'image',
+			description:
+				"Shown when this page is shared on social media or messaging apps (1200×630px recommended). Falls back to the site-wide default share image when left blank.",
+		},
+		{
 			type: 'object',
 			list: true,
 			name: 'blocks',

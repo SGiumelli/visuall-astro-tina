@@ -10,17 +10,35 @@ interface Props {
 	heroImage?: string | null;
 }
 
-const { title, description, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+
+const articleLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: title,
+	description,
+	inLanguage: 'fr-CH',
+	datePublished: pubDate.toISOString(),
+	...(updatedDate && { dateModified: updatedDate.toISOString() }),
+	...(heroImage && { image: new URL(heroImage, Astro.site).toString() }),
+	mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(Astro.url.pathname, Astro.site).toString() },
+	publisher: { '@type': 'Organization', name: 'Visuall Communication SARL', url: 'https://visuall.ch' },
+};
 ---
 
-<Base title={title} description={description} image={heroImage ?? undefined}>
+<Base title={title} description={description} image={heroImage ?? undefined} ogType="article">
+	<Fragment slot="head">
+		<meta property="article:published_time" content={pubDate.toISOString()} />
+		{updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+		<script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+	</Fragment>
 	<div class="mx-auto max-w-4xl px-6 pt-8">
 		<a
 			href="/blog"
 			class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
 		>
 			<Icon name="tabler:arrow-left" size={16} />
-			Back to blog
+			Retour au blog
 		</a>
 	</div>
 	<slot />

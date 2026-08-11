@@ -8,8 +8,8 @@ const config = (await getConfig()).data?.config ?? null;
 ---
 
 <Base
-	title={config?.seo?.title ?? 'Blog'}
-	description={config?.seo?.description ?? 'Welcome to my website!'}
+	title={`Blog — ${config?.seo?.title ?? 'Visuall × TinaCMS'}`}
+	description="Articles pédagogiques sur TinaCMS, l'édition visuelle et les avantages d'une architecture moderne face à WordPress."
 >
 	<main class="mx-auto max-w-5xl px-6 py-12">
 		<h1 class="mb-8 text-4xl font-semibold tracking-tight">Blog</h1>
