@@ -1,16 +1,18 @@
 ---
-title: Modeling content with TinaCMS collections
-description: Define your content shape once in the TinaCMS schema, and get editing forms, validation, and a typed API for free.
+title: 'Modéliser son contenu avec les collections TinaCMS'
+description: Définissez la forme de votre contenu une seule fois dans le schéma TinaCMS, et obtenez formulaires d'édition, validation et API typée automatiquement.
 pubDate: 2026-03-10T09:00:00.000Z
 updatedDate: 2026-05-20T09:00:00.000Z
 heroImage: /blog-placeholder-2.jpg
 ---
 
-In TinaCMS, your content model is code. You describe the shape of a piece of content once, in the `tina/` directory, and TinaCMS turns that description into three things at once: the editing forms writers use, the validation that keeps content clean, and a typed GraphQL API your pages query.
+Dans TinaCMS, le modèle de contenu est du code. Vous décrivez une seule fois la forme d'un type de contenu, dans le dossier `tina/`, et TinaCMS transforme cette description en trois choses à la fois : les formulaires d'édition que voient les rédacteurs, la validation qui garde le contenu propre, et une API GraphQL typée que vos pages interrogent.
 
-## Collections and fields
+À l'inverse, sur WordPress, la structure d'un contenu dépend souvent d'un empilement de plugins (champs personnalisés, builders de pages) sans schéma central ni garantie de cohérence.
 
-A collection maps a content type to a folder of files. This starter's blog collection is a good example to read:
+## Collections et champs
+
+Une collection fait correspondre un type de contenu à un dossier de fichiers. La collection blog de cette démo est un bon exemple :
 
 ```typescript
 export const BlogCollection = {
@@ -28,19 +30,19 @@ export const BlogCollection = {
 };
 ```
 
-Every field you see in the editor sidebar comes from this list. Mark a field `required` and TinaCMS enforces it. Mark one `isTitle` and it becomes the document's display name. Mark one `isBody` and its content becomes the Markdown body of the file rather than frontmatter.
+Chaque champ visible dans le panneau d'édition provient de cette liste. Marquer un champ `required` et TinaCMS l'impose. Marquer un champ `isTitle` en fait le nom d'affichage du document. Marquer un champ `isBody` transforme son contenu en corps Markdown du fichier plutôt qu'en frontmatter.
 
-## Field types do the heavy lifting
+## Les types de champs font le travail
 
-TinaCMS ships a rich set of field types so the editing experience matches the data:
+TinaCMS propose un large éventail de types de champs pour que l'expérience d'édition corresponde toujours à la donnée :
 
-- `string` and `rich-text` for text, with the latter giving a full WYSIWYG editor.
-- `datetime`, `boolean`, and `number` for structured values, each with a fitting input.
-- `image` for media, wired to your configured asset store.
-- `object` and `reference` for nesting and for linking one document to another.
+- `string` et `rich-text` pour le texte, ce dernier offrant un éditeur WYSIWYG complet.
+- `datetime`, `boolean` et `number` pour les valeurs structurées, chacune avec une saisie adaptée.
+- `image` pour les médias, connecté à votre stockage d'assets configuré.
+- `object` et `reference` pour l'imbrication et pour lier un document à un autre.
 
-## Why model it this way
+## Pourquoi modéliser de cette façon
 
-Because the schema is the source of truth, the form, the stored file, and the typed query result can never drift apart. Add a field to the collection and it appears in the editor, in the file's frontmatter, and in the generated types in the same change. Your editors get guardrails, and you get content that is safe to query without defensive checks everywhere.
+Parce que le schéma est la source de vérité, le formulaire, le fichier stocké et le résultat de requête typé ne peuvent jamais diverger. Ajoutez un champ à la collection et il apparaît dans l'éditeur, dans le frontmatter du fichier et dans les types générés, en une seule et même modification. Vos rédacteurs obtiennent des garde-fous, et vous obtenez un contenu qu'il est sûr d'interroger sans vérification défensive partout — un luxe qu'aucun empilement de plugins WordPress ne peut garantir.
 
-Once your content is modeled, the natural question is where it actually lives. The answer is [your Git repository](/blog/git-backed-content/).
+Une fois le contenu modélisé, la question naturelle devient : où vit-il réellement ? La réponse est [votre dépôt Git](/blog/git-backed-content/).

@@ -1,15 +1,15 @@
 ---
-title: Writing with Markdown and MDX in TinaCMS
-description: How the TinaCMS rich-text editor maps to the Markdown and MDX it saves, with a tour of the formatting you can use in a post body.
+title: 'Écrire en Markdown et MDX avec TinaCMS'
+description: Comment l'éditeur de texte riche de TinaCMS correspond au Markdown et au MDX qu'il enregistre, avec un tour d'horizon du formatage disponible dans un corps d'article.
 pubDate: 2026-05-06T09:00:00.000Z
 heroImage: /blog-placeholder-1.jpg
 ---
 
-When you edit a post body in TinaCMS, you are using a rich-text editor: headings, lists, links, and quotes all behave the way they would in any document tool. Behind the scenes, TinaCMS saves that body as Markdown (or MDX) in the file, so what you write stays portable and readable outside the CMS. This post doubles as a reference for the formatting that body supports and a demo of how it renders on this site.
+Quand vous éditez le corps d'un article dans TinaCMS, vous utilisez un éditeur de texte riche : titres, listes, liens et citations se comportent comme dans n'importe quel traitement de texte. En coulisses, TinaCMS enregistre ce contenu en Markdown (ou MDX) dans le fichier, donc ce que vous écrivez reste portable et lisible en dehors du CMS. Cet article sert à la fois de référence pour le formatage disponible et de démonstration de son rendu sur ce site.
 
-## Headings
+## Titres
 
-The body supports six levels of heading, from `<h1>` down to `<h6>`. Use them to give long posts a real structure that readers and search engines can follow.
+Le corps de texte supporte six niveaux de titre, de `<h1>` à `<h6>`. Utilisez-les pour donner une vraie structure à vos articles longs, que lecteurs et moteurs de recherche pourront suivre.
 
 # H1
 
@@ -23,56 +23,56 @@ The body supports six levels of heading, from `<h1>` down to `<h6>`. Use them to
 
 ###### H6
 
-## Paragraph text
+## Texte de paragraphe
 
-Body copy is the default. TinaCMS stores it as plain Markdown paragraphs, and this starter renders it through the typography styles defined in `global.css`, so it stays legible in both light and dark themes. Keep paragraphs focused; a single idea each reads far better on screen than a wall of text.
+Le texte courant est le format par défaut. TinaCMS le stocke en paragraphes Markdown, et cette démo les affiche via les styles typographiques définis dans `global.css`, pour rester lisible en thème clair comme en thème sombre. Gardez vos paragraphes ciblés : une seule idée par paragraphe se lit bien mieux à l'écran qu'un mur de texte.
 
-You can mark words as *italic*, **bold**, or `inline code` without leaving the editor, and TinaCMS writes the matching Markdown for each.
+Vous pouvez marquer des mots en *italique*, **gras**, ou en `code en ligne` sans quitter l'éditeur, et TinaCMS écrit le Markdown correspondant.
 
-## Links
+## Liens
 
-Linking is how the posts in this series connect. A link to the [TinaCMS docs](https://tina.io/docs) looks like any other word in a sentence, but carries the reader somewhere useful.
+Les liens relient les articles de cette série entre eux. Un lien vers la [documentation TinaCMS](https://tina.io/docs) ressemble à n'importe quel mot dans une phrase, mais emmène le lecteur quelque part d'utile.
 
-## Blockquotes
+## Citations
 
-Use a blockquote to set off a quotation or an aside from the surrounding text.
+Utilisez une citation pour mettre en avant une phrase ou un aparté par rapport au texte environnant.
 
-> Content is the hero. The interface should recede so the writing carries the page.
-> You can use *Markdown syntax* inside a blockquote, too.
+> Le contenu est le héros. L'interface doit s'effacer pour que l'écriture porte la page.
+> Vous pouvez aussi utiliser la *syntaxe Markdown* à l'intérieur d'une citation.
 
-## Lists
+## Listes
 
-Ordered lists are good for steps:
+Les listes ordonnées conviennent bien aux étapes :
 
-1. Define a collection in the TinaCMS schema.
-2. Add the fields your content needs.
-3. Edit the content in the sidebar and save.
+1. Définir une collection dans le schéma TinaCMS.
+2. Ajouter les champs dont votre contenu a besoin.
+3. Éditer le contenu dans le panneau latéral et enregistrer.
 
-Unordered lists are good for sets of related points:
+Les listes non ordonnées conviennent bien aux ensembles de points liés :
 
-- Markdown for portability
-- A rich-text editor for comfort
-- Git for history
+- Markdown pour la portabilité
+- Un éditeur de texte riche pour le confort
+- Git pour l'historique
 
-Lists can nest when the structure calls for it:
+Les listes peuvent s'imbriquer quand la structure l'exige :
 
-- Content types
-  - Posts
+- Types de contenu
+  - Articles
   - Pages
 - Assets
   - Images
   - Documents
 
-## Code blocks
+## Blocs de code
 
-Fenced code blocks keep technical posts precise, and TinaCMS preserves the language hint so syntax highlighting works:
+Les blocs de code délimités gardent les articles techniques précis, et TinaCMS conserve l'indication de langage pour que la coloration syntaxique fonctionne :
 
 ```html
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <title>Example HTML5 Document</title>
+    <title>Exemple de document HTML5</title>
   </head>
   <body>
     <p>Test</p>
@@ -80,22 +80,22 @@ Fenced code blocks keep technical posts precise, and TinaCMS preserves the langu
 </html>
 ```
 
-## Tables
+## Tableaux
 
-Tables render from standard Markdown, which is handy for small comparisons:
+Les tableaux se rendent à partir du Markdown standard, pratique pour de petites comparaisons :
 
-| Stored as | Edited as       | Lives in |
-| --------- | --------------- | -------- |
-| Markdown  | Rich-text       | Git      |
-| MDX       | Rich-text       | Git      |
-| JSON      | Structured form | Git      |
+| Stocké en | Édité en        | Vit dans |
+| --------- | ---------------- | -------- |
+| Markdown  | Texte riche       | Git      |
+| MDX       | Texte riche       | Git      |
+| JSON      | Formulaire structuré | Git  |
 
-## Embedded components
+## Composants intégrés
 
-MDX lets a post body call out to real components. This starter ships one as a demo — a YouTube embed defined in `src/components/mdx/YouTubeEmbed.astro` and registered as a template on the blog body field. Editors insert it from the rich-text toolbar; the renderer mounts the real Astro component:
+MDX permet à un corps d'article de faire appel à de vrais composants. Cette démo en embarque un — une intégration YouTube définie dans `src/components/mdx/YouTubeEmbed.astro` et enregistrée comme template sur le champ body du blog. Les rédacteurs l'insèrent depuis la barre d'outils de l'éditeur de texte riche ; le rendu monte le vrai composant Astro :
 
 <YouTubeEmbed videoId="j8egYW7Jpgk" />
 
-Add your own components by following the same three-step pattern (`.astro` file, `.template.ts` template, then register on both the schema's `templates` array and the renderer's `components` map). Anything Astro can render is fair game.
+Ajoutez vos propres composants en suivant le même schéma en trois étapes (fichier `.astro`, template `.template.ts`, puis enregistrement à la fois dans le tableau `templates` du schéma et dans la table `components` du rendu). Tout ce qu'Astro peut afficher est possible.
 
-That is the full range of formatting a post body can use. Write it however feels natural in the editor; TinaCMS handles turning it into clean Markdown on the way to your repo.
+Voilà l'étendue complète du formatage disponible dans un corps d'article. Écrivez comme cela vous semble naturel dans l'éditeur ; TinaCMS se charge de le transformer en Markdown propre jusque dans votre dépôt.

@@ -1,28 +1,28 @@
 ---
-title: Editing your site, right where you see it
-description: How TinaCMS turns the live page into the editing surface, so writers change content in context instead of guessing at fields.
+title: 'Éditer son site là où on le voit'
+description: Comment TinaCMS transforme la page réelle en surface d'édition, pour que les rédacteurs modifient le contenu en contexte, sans deviner le rendu.
 pubDate: 2026-02-11T09:00:00.000Z
 heroImage: /blog-placeholder-4.jpg
 ---
 
-The gap between a CMS form and the page it produces is where mistakes live. You fill in a "Subtitle" field, hit save, and only then discover it was too long, or landed in the wrong spot, or read awkwardly next to the heading above it. TinaCMS closes that gap by making the page itself the editing surface.
+L'écart entre un formulaire de CMS et la page qu'il produit, c'est là que naissent les erreurs. Sur WordPress, on remplit un champ « Sous-titre », on enregistre, et on découvre seulement après coup qu'il était trop long, mal placé, ou peu naturel à côté du titre. TinaCMS supprime cet écart en faisant de la page elle-même la surface d'édition.
 
-## How it works
+## Comment ça marche
 
-When you run the site with the TinaCMS dev server and open `/admin`, TinaCMS mounts a sidebar next to your real pages. Click any connected piece of content and the form for that field opens, with your edits reflected on the page as you type. There is no separate preview to refresh and no mental mapping between a field name and where it shows up.
+Quand le site tourne avec le serveur de développement TinaCMS et que l'on ouvre `/admin`, TinaCMS affiche un panneau latéral à côté des vraies pages. On clique sur n'importe quel contenu connecté, le formulaire du champ correspondant s'ouvre, et les modifications apparaissent sur la page au fur et à mesure de la saisie. Pas de prévisualisation séparée à rafraîchir, pas de correspondance mentale à faire entre un nom de champ et son emplacement réel.
 
-The connection between a page element and its content is made with a single attribute:
+Le lien entre un élément de la page et son contenu tient en un seul attribut :
 
 ```astro
 <h1 data-tina-field={tinaField(post, 'title')}>{post.title}</h1>
 ```
 
-That `data-tina-field` is what makes the heading clickable in the editor. You will find it throughout this starter's components, on titles, body copy, hero images, and dates.
+C'est ce `data-tina-field` qui rend le titre cliquable dans l'éditeur. Vous le retrouverez dans tous les composants de cette démo : titres, corps de texte, images de couverture, dates.
 
-## Why it matters for a team
+## Pourquoi c'est important pour une équipe
 
-- **Writers stay oriented.** They edit the thing they can see, so layout and length problems surface immediately.
-- **Developers stay in control.** The fields available, and their validation, come from the schema you defined, not from whatever an editor types into a freeform box.
-- **Review is honest.** Because edits are real content changes, what you approve is exactly what ships.
+- **Les rédacteurs restent repérés.** Ils modifient ce qu'ils voient, donc les problèmes de mise en page ou de longueur apparaissent immédiatement — impossible avec un formulaire WordPress classique.
+- **Les développeurs gardent le contrôle.** Les champs disponibles, et leur validation, viennent du schéma défini dans le code, pas de ce qu'un rédacteur tape librement dans une zone de texte libre.
+- **La relecture devient honnête.** Comme les modifications sont de vrais changements de contenu, ce que l'on valide est exactement ce qui sera publié.
 
-Visual editing is only half the story. The fields an editor sees are generated from your content model, which is the subject of the [next post](/blog/content-modeling/).
+L'édition visuelle n'est que la moitié de l'histoire. Les champs qu'un rédacteur voit sont générés à partir du modèle de contenu, sujet du [prochain article](/blog/content-modeling/).

@@ -15,4 +15,4 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   sharp: true
-  workerd: set this to true or false
+  workerd: true

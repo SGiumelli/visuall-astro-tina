@@ -1,23 +1,23 @@
 ---
-title: Why TinaCMS?
-description: An open-source, Git-backed CMS that lets you edit content visually without giving up control of your files.
+title: 'Pourquoi TinaCMS plutôt que WordPress ?'
+description: Un CMS open source, adossé à Git, qui permet d'éditer visuellement sans jamais perdre le contrôle de ses fichiers.
 pubDate: 2026-01-14T09:00:00.000Z
 heroImage: /blog-placeholder-3.jpg
 ---
 
-Most content management systems ask you to make a trade. You either get a friendly editing interface and hand your content to a database you do not own, or you keep your content in the repo as Markdown and lose the visual editing your non-technical teammates need. TinaCMS refuses that trade.
+La plupart des systèmes de gestion de contenu imposent un compromis. Soit vous avez une interface d'édition conviviale, comme WordPress, mais votre contenu vit dans une base de données que vous ne maîtrisez plus vraiment. Soit vous gardez le contrôle total du code, mais vos équipes non techniques perdent l'édition visuelle dont elles ont besoin au quotidien. TinaCMS refuse ce compromis — c'est la raison pour laquelle Visuall le recommande à ses clients qui envisagent de quitter WordPress.
 
-TinaCMS is an open-source CMS that stores your content as Markdown, MDX, and JSON files committed directly to your Git repository. There is no separate content database to sync, back up, or migrate away from later. The files in `src/content` are the single source of truth, and TinaCMS is the editing layer on top of them.
+TinaCMS est un CMS open source qui stocke votre contenu sous forme de fichiers Markdown, MDX et JSON, directement dans votre dépôt Git. Il n'y a pas de base de données séparée à synchroniser, sauvegarder, ou dont il faudrait un jour migrer péniblement les données. Les fichiers de `src/content` sont la seule source de vérité, et TinaCMS n'est que la couche d'édition posée par-dessus.
 
-## What you actually get
+## Ce que vous obtenez concrètement
 
-- **Visual editing in context.** Editors click directly on the text and images they want to change, on the real page, and watch updates appear as they type.
-- **A typed content schema.** You define collections and fields in code, and TinaCMS generates the editing forms and a GraphQL API to match.
-- **Git as your backend.** Every save is a commit, so your content carries the same history, branching, and review workflow as your code.
-- **Framework freedom.** TinaCMS works with Astro, Next.js, Hugo, and more. This starter pairs it with Astro for fast, content-first pages.
+- **Une édition visuelle en contexte.** Vos équipes cliquent directement sur le texte ou l'image à modifier, sur la vraie page — sans back-office séparé où l'on doit deviner le rendu final.
+- **Un modèle de contenu typé.** Vous définissez les collections et les champs dans le code, et TinaCMS génère automatiquement les formulaires d'édition ainsi qu'une API GraphQL correspondante.
+- **Git comme socle de stockage.** Chaque enregistrement est un commit : votre contenu bénéficie du même historique, des mêmes branches et du même processus de relecture que votre code.
+- **La liberté du framework.** TinaCMS fonctionne avec Astro, Next.js, Hugo et d'autres. Cette démo l'associe à Astro pour des pages rapides et centrées sur le contenu.
 
-## Who it is for
+## Pour qui, concrètement
 
-TinaCMS fits teams where developers own the build and writers own the words. Developers get a schema they control and content that never leaves the repo. Writers get an interface that feels like editing the live site, not filling out a form in an unfamiliar dashboard.
+TinaCMS convient parfaitement aux organisations où les développeurs conçoivent le site et où les équipes marketing ou communication en écrivent le contenu — exactement le fonctionnement que Visuall met en place pour ses clients. Les développeurs gardent un schéma qu'ils maîtrisent et un contenu qui ne quitte jamais le dépôt. Les rédacteurs bénéficient d'une interface qui ressemble à l'édition du site réel, et non à un formulaire dans un tableau de bord impersonnel.
 
-The rest of this blog walks through the pieces that make that possible: [editing in context](/blog/visual-editing/), [modeling your content](/blog/content-modeling/), and [keeping everything in Git](/blog/git-backed-content/).
+La suite de ce blog détaille les éléments qui rendent cela possible : [l'édition en contexte](/blog/visual-editing/), [la modélisation du contenu](/blog/content-modeling/) et [le stockage complet dans Git](/blog/git-backed-content/).

@@ -9,12 +9,22 @@ type Props = HTMLAttributes<'a'> & {
 	icon?: string | null;
 };
 
-const { title, link, icon, ...rest } = Astro.props;
+const { title, link, icon, class: className, ...rest } = Astro.props;
 const safeTitle = title ?? '';
 const safeLink = link ?? '#';
 ---
 
-<a href={safeLink} target="_blank" aria-label={`Go to ${safeTitle}`} {...rest}>
+<a
+	href={safeLink}
+	target="_blank"
+	rel="noopener noreferrer"
+	aria-label={safeTitle}
+	class:list={[
+		'inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+		className,
+	]}
+	{...rest}
+>
 	<span class="sr-only">{safeTitle}</span>
-	{icon && <Icon name={icon} size={32} />}
+	{icon && <Icon name={icon} size={20} />}
 </a>
