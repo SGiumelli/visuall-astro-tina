@@ -23,7 +23,7 @@ const config = (await getConfig()).data?.config ?? null;
 <Base
 	title={data.seoTitle || config?.seo?.title || 'TinaCMS + Astro'}
 	description={data.description || config?.seo?.description || 'Welcome to my website!'}
-	image={data.ogImage ?? undefined}
+	image={data.ogImage || `/og/${slug}.png`}
 >
 	<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
 		<PageBody data={data} />
