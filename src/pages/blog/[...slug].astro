@@ -21,6 +21,7 @@ const layoutProps = {
 	pubDate: data.pubDate ? new Date(data.pubDate) : new Date(),
 	updatedDate: data.updatedDate ? new Date(data.updatedDate) : undefined,
 	heroImage: data.heroImage ?? null,
+	ogImage: `/og/blog/${slug}.png`,
 };
 ---
 

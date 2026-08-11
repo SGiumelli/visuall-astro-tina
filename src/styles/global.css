@@ -134,6 +134,14 @@
 	--tw-prose-td-borders: var(--border);
 }
 
+/* Images inside body copy are usually screenshots or preview cards on a light
+   canvas, which otherwise bleed into the page background. */
+.prose :where(img):not(:where([class~='not-prose'] *)) {
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--border);
+	box-shadow: 0 1px 2px oklch(0 0 0 / 6%);
+}
+
 @keyframes twinkle {
 	0%, 100% { opacity: 0.25; }
 	50% { opacity: 0.9; }

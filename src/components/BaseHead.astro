@@ -91,8 +91,8 @@ const websiteLd = {
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
 <!-- Structured data: helps search engines understand who publishes this site. -->
-<script type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
-<script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(organizationLd)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
 
 <!-- TinaCMS visual editing is wired by the tina() integration in astro.config.mjs; its middleware only touches edit-mode responses, so there's nothing to add here. -->
 
