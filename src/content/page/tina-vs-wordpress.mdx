@@ -1,0 +1,80 @@
+---
+seoTitle: 'TinaCMS vs WordPress — Le comparatif par Visuall'
+blocks:
+  - _template: split
+    title: 'Deux façons de gérer un site, un seul gagnant pour la performance'
+    body: |
+      WordPress a démocratisé la gestion de contenu il y a 20 ans, mais son architecture — PHP, base de données MySQL, plugins tiers — accumule aujourd'hui lenteur, failles de sécurité et coûts de maintenance.
+
+      TinaCMS prend le problème à l'envers : le site est généré en HTML statique ultra-rapide avec Astro, et l'édition visuelle est une couche par-dessus, sans jamais toucher à la performance publique du site.
+
+      Résultat : vos visiteurs profitent d'un site rapide et sécurisé, et vos équipes gardent une expérience d'édition aussi simple que sur WordPress.
+    image:
+      src: /blog-placeholder-2.jpg
+      alt: Comparaison d'architecture entre WordPress et TinaCMS
+    actions:
+      - label: Essayer l'éditeur maintenant
+        type: button
+        icon: edit
+        link: /admin/index.html#/~
+  - title: 'Le comparatif, critère par critère'
+    description: Ce que Visuall évalue avec chaque client avant de recommander une stack technique.
+    items:
+      - icon: rocket
+        title: Performance
+        text: |
+          WordPress charge PHP et interroge une base de données à chaque visite. TinaCMS génère des pages HTML statiques à l'avance : chargement quasi instantané, meilleur classement Google.
+      - icon: shield-lock
+        title: Sécurité
+        text: |
+          WordPress est la cible n°1 des attaques automatisées à cause de ses milliers de plugins tiers. TinaCMS n'a pas de plugins à mettre à jour ni de base de données exposée : la surface d'attaque est quasi nulle.
+      - icon: git-branch
+        title: Propriété du contenu
+        text: |
+          Sur WordPress, le contenu vit dans une base MySQL propriétaire, pénible à exporter proprement. Sur TinaCMS, chaque page est un fichier Markdown versionné dans Git — portable, lisible, à vous pour toujours.
+      - icon: coin
+        title: Coût de maintenance
+        text: |
+          Pas d'hébergement de base de données, pas d'abonnement à des plugins premium, pas de mises à jour de sécurité d'urgence à budgétiser chaque trimestre.
+      - icon: click
+        title: Simplicité d'édition
+        text: |
+          L'éditeur visuel de TinaCMS fonctionne directement sur la page réelle, comme WordPress : vos équipes cliquent, modifient, publient — sans apprendre un nouvel outil.
+      - icon: components
+        title: Flexibilité de design
+        text: |
+          Fini les thèmes et plugins WordPress qui limitent ce qui est possible. Avec Astro, chaque composant est sur-mesure et conçu pour votre marque, sans contrainte technique héritée.
+    _template: features
+  - title: En résumé, en chiffres
+    description: 'Ce que change concrètement le passage de WordPress à TinaCMS + Astro.'
+    stats:
+      - stat: '−90%'
+        type: Surface d'attaque (pas de plugins, pas de base de données publique)
+      - stat: 'x3 à x10'
+        type: Vitesse de chargement typique
+      - stat: 0 CHF
+        type: Abonnement obligatoire à des plugins tiers
+    _template: stats
+  - text: 'Convaincu ? Discutons de la migration de votre site WordPress vers TinaCMS.'
+    url: 'https://visuall.ch/#contact'
+    _template: callout
+  - body: |
+      ## Et si mon équipe n'est pas technique ?
+
+      C'est justement pour elle que TinaCMS a été pensé. Pas de code à écrire, pas de configuration à comprendre : on clique sur le texte à modifier, on tape le nouveau contenu, on publie. La différence avec WordPress ? Le site reste rapide et sécurisé pendant ce temps, parce que l'édition ne repose plus sur une base de données exposée en permanence sur internet.
+
+      Visuall accompagne chaque client dans la prise en main, avec une formation courte et une documentation adaptée à votre équipe.
+    _template: content
+  - title: Discutons de votre migration
+    description: 'Visuall évalue votre site WordPress actuel et vous propose une trajectoire claire vers une architecture plus rapide, plus sûre et plus simple à faire évoluer.'
+    actions:
+      - label: Demander une étude gratuite
+        type: button
+        icon: mail
+        link: 'https://visuall.ch/#contact'
+      - label: Retour à l'accueil
+        type: link
+        icon: arrow-left
+        link: /
+    _template: cta
+---

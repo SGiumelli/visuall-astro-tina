@@ -1,32 +1,32 @@
 ---
-title: Your content lives in Git
-description: With TinaCMS, every edit is a commit. Here is what a Git-backed CMS gives you that a database-backed one cannot.
+title: 'Votre contenu vit dans Git'
+description: Avec TinaCMS, chaque modification est un commit. Voici ce qu'un CMS adossé à Git apporte, que WordPress et sa base de données ne peuvent pas offrir.
 pubDate: 2026-04-08T09:00:00.000Z
 heroImage: /blog-placeholder-5.jpg
 ---
 
-The defining choice in TinaCMS is where your content is stored. Instead of a hosted database, your content is a set of Markdown, MDX, and JSON files in your repository. When an editor saves, TinaCMS writes the file and commits it. That single decision shapes nearly everything else about the workflow.
+Le choix fondateur de TinaCMS, c'est l'endroit où vit votre contenu. Plutôt qu'une base de données hébergée — comme la base MySQL de WordPress — votre contenu est un ensemble de fichiers Markdown, MDX et JSON dans votre dépôt. Quand un rédacteur enregistre, TinaCMS écrit le fichier et crée un commit. Cette seule décision façonne pratiquement tout le reste du flux de travail.
 
-## What you get for free
+## Ce que vous obtenez gratuitement
 
-Because your content is just files under version control, it inherits the tools you already trust for code:
+Parce que votre contenu n'est que des fichiers sous contrôle de version, il hérite des outils auxquels votre équipe technique fait déjà confiance pour le code :
 
-- **History and blame.** Every change has an author, a timestamp, and a diff. You can see who changed a headline and revert it in seconds.
-- **Branches and previews.** Draft a campaign on a branch, open a pull request, and review the rendered result on a deploy preview before it touches production.
-- **No lock-in.** Your content is portable Markdown. If you ever move off TinaCMS, the files are right there, readable without any export step.
-- **One source of truth.** Code and content travel together, so a deploy is always a consistent snapshot of both.
+- **Historique et responsabilité.** Chaque modification a un auteur, un horodatage et un différentiel. Vous voyez qui a changé un titre et pouvez l'annuler en quelques secondes — impossible sur WordPress sans plugin tiers de versioning.
+- **Branches et prévisualisations.** Préparez une campagne sur une branche, ouvrez une pull request, et relisez le rendu sur un environnement de prévisualisation avant que cela ne touche la production.
+- **Aucune dépendance à une plateforme.** Votre contenu est du Markdown portable. Si vous quittez un jour TinaCMS, les fichiers sont là, lisibles, sans aucune étape d'export.
+- **Une seule source de vérité.** Le code et le contenu voyagent ensemble, donc un déploiement est toujours un instantané cohérent des deux.
 
-## How a save flows
+## Comment se déroule un enregistrement
 
-The path from edit to published is short and legible:
+Le chemin entre une modification et sa publication est court et lisible :
 
-1. An editor changes a field in the TinaCMS sidebar.
-2. TinaCMS writes the value to the underlying file.
-3. The change is committed to Git, locally in dev or through TinaCloud in production.
-4. Your host rebuilds from the new commit, and the change goes live.
+1. Un rédacteur modifie un champ dans le panneau TinaCMS.
+2. TinaCMS écrit la valeur dans le fichier concerné.
+3. Le changement est commité sur Git, localement en développement ou via TinaCloud en production.
+4. Votre hébergeur reconstruit le site à partir du nouveau commit, et la modification est en ligne.
 
-## The trade you are making
+## Le compromis que vous faites
 
-A Git-backed model is not a database, and that is the point. You get auditability, review, and portability instead of arbitrary real-time queries. For a content site, a blog, docs, or marketing pages, that trade is almost always the right one, and it is exactly what this starter is built around.
+Un modèle adossé à Git n'est pas une base de données, et c'est précisément le but. Vous gagnez en traçabilité, en relecture et en portabilité, ce que des requêtes temps réel arbitraires ne permettent pas. Pour un site de contenu, un blog, une documentation ou des pages marketing — exactement le type de projets que Visuall accompagne — ce compromis est presque toujours le bon.
 
-If you are writing that content by hand, it helps to know [how Markdown and MDX render through TinaCMS](/blog/markdown-and-mdx/).
+Si votre équipe rédige ce contenu à la main, il est utile de savoir [comment le Markdown et le MDX sont restitués par TinaCMS](/blog/markdown-and-mdx/).

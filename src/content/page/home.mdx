@@ -1,81 +1,80 @@
 ---
-seoTitle: TinaCMS + Astro
+seoTitle: 'Visuall × TinaCMS — Testez l''édition visuelle en direct'
 blocks:
-  - headline: The fastest way to build content-driven Astro sites
-    tagline: 'Astro ships your pages with zero JavaScript by default. TinaCMS lets you edit them visually, backed by Git. Build it fast, edit it in context, own your content.'
+  - headline: Votre site, aussi simple à modifier qu'un document Word
+    tagline: 'Bienvenue sur la démo TinaCMS de Visuall. Ce site est 100% réel : cliquez sur "Ouvrir l''éditeur visuel", modifiez un titre ou une image, et voyez le résultat instantanément — sans jamais quitter la page.'
     actions:
-      - label: Get Started
+      - label: Ouvrir l'éditeur visuel
         type: button
-        icon: rocket
-        link: 'https://tina.io/docs/frameworks/astro'
-      - label: View source
+        icon: edit
+        link: /admin/index.html#/~
+      - label: Comparer avec WordPress
         type: link
-        icon: brand-github
-        link: 'https://github.com/tinacms/tina-astro-starter'
+        icon: arrow-right
+        link: /tina-vs-wordpress
     image:
-      src: /tinanaut.png
-    starfield: true
+      src: /visuall-mark.svg
+    starfield: false
     _template: hero
-  - text: 'Now with React-free visual editing, powered by @tinacms/astro'
-    url: 'https://tina.io/blog/astro-is-becoming-the-default-tinacms-starter'
+  - text: 'Astuce démo : ce bandeau, ce titre, cette image... tout est éditable en direct. Essayez !'
+    url: /tina-vs-wordpress
     _template: callout
-  - title: 'Built for content, built for speed'
-    description: Astro's server-first performance meets TinaCMS's visual editing.
+  - title: 'Pourquoi Visuall recommande TinaCMS à ses clients'
+    description: Toute la simplicité d'édition à laquelle vos équipes sont habituées, sans les inconvénients de WordPress.
     items:
+      - icon: click
+        title: Édition visuelle en contexte
+        text: |
+          Vos équipes cliquent directement sur le texte ou l'image à modifier, sur la vraie page — pas dans un back-office séparé où l'on devine le rendu final.
       - icon: bolt
-        title: Server-first performance
+        title: Un site qui reste ultra-rapide
         text: |
-          Render on the server and send lightweight HTML to the browser, with zero unnecessary JavaScript overhead.
-      - icon: edit
-        title: Visual editing for developers
+          Contrairement à WordPress, ce site ne charge aucune base de données ni plugin à chaque visite. Les pages sont générées en HTML statique : temps de chargement quasi instantané, meilleur référencement.
+      - icon: shield-check
+        title: Fini les mises à jour et failles de sécurité
         text: |
-          An open-source, headless CMS with built-in Git version control. Edit content visually while keeping full developer control.
-      - icon: brand-git
-        title: Git-native content
-        text: |
-          Your content lives in your repository as Markdown. Version it, review it, own it.
+          Pas de plugins tiers à maintenir, pas de base de données à sécuriser, pas d'alerte de mise à jour critique le vendredi soir. Le contenu vit dans Git, versionné et sauvegardé automatiquement.
     _template: features
-  - title: Performance you can measure
-    description: 'Astro leads the web on Core Web Vitals, and TinaCMS is trusted by thousands of developers.'
+  - title: Des résultats concrets, pas juste des promesses
+    description: 'Les chiffres qui comptent quand on compare une architecture moderne à un CMS traditionnel comme WordPress.'
     stats:
-      - stat: '#1'
-        type: framework for Core Web Vitals pass rate
-      - stat: 0 KB
-        type: JavaScript by default
-      - stat: 13K+
-        type: Stars on TinaCMS' GitHub
+      - stat: 0
+        type: Plugin ou base de données à maintenir
+      - stat: '100/100'
+        type: Score de performance Google Lighthouse visé
+      - stat: '<1s'
+        type: Temps de chargement typique d'une page
     _template: stats
   - body: |
-      ## Markdown is the answer
+      ## Votre contenu vous appartient, vraiment
 
-      LLMs think in it. Your CMS should too. TinaCMS stores everything as Markdown in Git, so your content stays open, portable, and ready for whatever comes next.
+      Sur WordPress, votre contenu est enfermé dans une base de données propriétaire, difficile à faire migrer ou à sauvegarder proprement. Avec TinaCMS, chaque modification est un simple fichier Markdown versionné dans Git — exactement comme le code de votre site.
+
+      Vous gardez un historique complet de chaque changement, la possibilité de revenir en arrière, et surtout : aucune dépendance à un éditeur ou une plateforme propriétaire pour récupérer vos contenus.
     _template: content
-  - title: Loved by developers and editors
-    description: The teams who ship on Astro and TinaCMS keep coming back for the same reason. A fast site their whole team can actually edit.
+  - title: Ce que nos clients retiennent après une démo
+    description: Les retours que nous entendons le plus souvent lorsque nous présentons TinaCMS face à WordPress.
     testimonials:
-      - quote: 'I made a whole website and I don''t even have computer hacking skills. You just click the words right on the page and type new ones. Gosh, it''s flippin'' sweet.'
-        author: Napoleon Dynamite
-        role: 'Student, Preston High'
-      - quote: 'I love technology, and this is the sweetest setup I''ve found online. The content lives in Git, so nothing ever gets lost, not even my chat logs with LaFawnduh.'
-        author: Kip Dynamite
-        role: Online entrepreneur
-      - quote: 'I built my whole campaign site in one night. If you want all your wildest dreams to come true, ship it on Astro and TinaCMS.'
-        author: Pedro Sánchez
-        role: Class president
+      - quote: "On a montré la démo à notre équipe marketing : ils ont modifié une page en 2 minutes, sans formation. C'est ce qu'on cherchait depuis des années."
+        author: Client Visuall
+        role: 'Secteur Retail, Suisse romande'
+      - quote: "Fini les mises à jour de plugins tous les mois et la peur du piratage. Notre site est enfin aussi simple à faire évoluer qu'à consulter."
+        author: Client Visuall
+        role: 'PME industrielle, Genève'
+      - quote: "La rapidité de chargement a un impact direct sur nos conversions. On ne reviendrait pas en arrière."
+        author: Client Visuall
+        role: 'E-commerce, Vaud'
     _template: testimonial
-  - url: 'https://www.youtube.com/watch?v=j8egYW7Jpgk'
-    _template: video
-  - title: Start building today
-    description: 'Spin up this starter with one command, then make it your own in the visual editor.'
+  - title: Prêt à en discuter avec votre équipe ?
+    description: 'Cette démo est le point de départ. Parlons de votre projet de refonte et voyons ensemble si TinaCMS est la bonne solution pour vous.'
     actions:
-      - label: Set up the starter
+      - label: Parler à Visuall
         type: button
-        icon: rocket
-        link: 'https://tina.io/docs/frameworks/astro'
-      - label: Star TinaCMS
+        icon: mail
+        link: 'https://visuall.ch/#contact'
+      - label: Voir le comparatif complet
         type: link
-        icon: brand-github
-        link: 'https://github.com/tinacms/tinacms'
+        icon: arrow-right
+        link: /tina-vs-wordpress
     _template: cta
 ---
-

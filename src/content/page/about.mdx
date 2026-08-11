@@ -1,66 +1,69 @@
 ---
-seoTitle: About
+seoTitle: 'À propos de cette démo — Visuall'
 blocks:
   - _template: split
-    title: Editing that happens in context
+    title: Une démo pensée pour être testée, pas seulement regardée
     body: |
-      TinaCMS renders your real site, then lets you click any heading, paragraph, or image and change it in place. What you edit is exactly what visitors see - no separate preview, no guesswork.
+      Ce site n'est pas une maquette figée : c'est une instance TinaCMS complète, connectée à un vrai dépôt Git. Tout ce que vous voyez peut être modifié en direct via l'éditeur visuel, exactement comme le serait votre futur site.
 
-      Behind the scenes every change is a commit, so your content has the same history, branches, and review as the rest of your codebase.
+      Visuall utilise cette démo lors de ses rendez-vous clients pour montrer, concrètement, ce que signifie « éditer visuellement sans sacrifier la performance ».
     image:
       src: /blog-placeholder-about.jpg
-      alt: The TinaCMS visual editor
+      alt: Démonstration de l'éditeur visuel TinaCMS
     actions:
-      - label: See it in action
+      - label: Ouvrir l'éditeur visuel
         type: button
-        icon: player-play
-        link: 'https://tina.io/docs/getting-started/overview/'
+        icon: edit
+        link: /admin/index.html#/~
   - _template: content
     body: |
-      ## Content management, the way it should be
+      ## Comment se déroule une démo avec Visuall
 
-      TinaCMS exists to settle an old argument. Developers want control, editors want simplicity, and for years a CMS made you choose one or the other. We never accepted that trade-off.
+      1. **On regarde le site public** — rapide, propre, sans base de données à charger.
+      2. **On ouvre l'éditeur visuel** en cliquant sur "Ouvrir l'éditeur visuel" dans le menu.
+      3. **On modifie un contenu ensemble** — un titre, une image, un bloc — pour que vous voyiez la simplicité du geste.
+      4. **On compare** avec votre expérience actuelle sur WordPress ou un autre CMS.
 
-      So we built a CMS on top of the tools developers already trust - Git and Markdown - and gave content creators a live, visual way to work inside them. No proprietary database. No content held hostage. Just your words, in your repository, editable by anyone on the team.
+      Aucune installation, aucun compte à créer : la démo est prête à être manipulée dès maintenant.
   - _template: callout
-    text: Open source and Apache 2.0 licensed - shaped in the open with our community
-    url: 'https://github.com/tinacms/tinacms'
+    text: "Envie d'aller plus loin ? Consultez le comparatif détaillé TinaCMS vs WordPress."
+    url: /tina-vs-wordpress
   - _template: features
-    title: What we stand for
-    description: A few convictions that shape every decision we make.
+    title: Ce que Visuall regarde avant de recommander un CMS
+    description: Nos convictions, forgées par des dizaines de projets de refonte web en Suisse romande.
     items:
-      - icon: code
-        title: Developer-first
+      - icon: users
+        title: Pensé pour vos équipes
         text: |
-          Define your schema in TypeScript and wire up the editor exactly how you want it. TinaCMS bends to your stack, not the other way around.
-      - icon: wand
-        title: Editor-friendly
+          Un CMS n'est utile que si vos équipes marketing et communication s'en emparent réellement, sans dépendre d'un développeur pour chaque petite modification.
+      - icon: gauge
+        title: La performance n'est pas négociable
         text: |
-          In-context visual editing means content creators see changes as they make them - no config files, no guesswork.
+          Un site lent coûte des visiteurs et du référencement. Nous ne recommandons jamais un outil qui sacrifie la vitesse pour le confort d'édition.
       - icon: lock-open
-        title: No lock-in, ever
+        title: Votre contenu doit rester à vous
         text: |
-          Your content lives in your repo as plain Markdown. Walk away whenever you like and take all of it with you.
+          Aucun de nos clients ne devrait être prisonnier d'une base de données propriétaire. Le contenu en Git, portable et versionné, est un choix de liberté à long terme.
   - _template: stats
-    title: Built on principles, not lock-in
-    description: The numbers that actually matter to us.
+    title: Visuall en quelques chiffres
+    description: Une agence de communication globale basée en Suisse romande.
     stats:
-      - stat: 100%
-        type: Open source, Apache 2.0 licensed
-      - stat: '0'
-        type: Databases to manage or migrate
-      - stat: Git
-        type: Your single source of truth
+      - stat: 360°
+        type: Print, web, identité de marque, vidéo et marketing digital
+      - stat: '+15 ans'
+        type: D'expérience auprès d'entreprises romandes
+      - stat: '1'
+        type: Interlocuteur pour l'ensemble de votre communication
   - _template: cta
-    title: Help shape what comes next
-    description: 'TinaCMS is open source and built in the open. Read the docs, join the conversation, and help define the future of Git-based content.'
+    title: Discutons de votre projet
+    description: 'Que vous partiez d''une refonte WordPress ou d''une page blanche, parlons de la meilleure architecture pour votre prochain site.'
     actions:
-      - label: Read the Docs
+      - label: Contacter Visuall
         type: button
-        icon: book
-        link: 'https://tina.io/docs/'
-      - label: Join the Community
+        icon: mail
+        link: 'https://visuall.ch/#contact'
+      - label: Voir le site Visuall
         type: link
-        icon: brand-discord
-        link: 'https://tina.io/discord'
+        icon: world
+        link: 'https://visuall.ch'
 ---
