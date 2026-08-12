@@ -1,0 +1,145 @@
+name: Deploy to Infomaniak
+
+# Runs on every push to main — including the "TinaCMS content update" commits
+# TinaCloud makes when an editor saves, so content edits reach the live site
+# without anyone touching a terminal.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never let two deploys interleave mid-rsync. Queue instead of cancelling, so a
+# half-uploaded build is never left live.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_TINA_CLIENT_ID: ${{ secrets.PUBLIC_TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+
+      # Fail before touching production if the build produced something broken.
+      - name: Smoke-test the built server
+        run: |
+          set -euo pipefail
+          PORT=4321 HOST=127.0.0.1 node dist/server/entry.mjs & echo $! > /tmp/srv.pid
+          for _ in $(seq 1 40); do
+            sleep 0.5
+            curl -sf -o /dev/null http://127.0.0.1:4321/ && break
+          done
+          fail=0
+          for path in / /tina-vs-wordpress/ /blog/ /og/home.png /robots.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:4321$path")
+            echo "  $code  $path"
+            [ "$code" = "200" ] || fail=1
+          done
+          kill "$(cat /tmp/srv.pid)" 2>/dev/null || true
+          [ "$fail" = "0" ] || { echo "::error::Smoke test failed — not deploying."; exit 1; }
+
+      - name: Set up SSH
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          # Pinned host key: without it rsync would trust whatever answers, and
+          # the upload carries TINA_TOKEN inside the server bundle.
+          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Upload build
+        id: upload
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          ssh_cmd="ssh -i ~/.ssh/id_deploy -p $SSH_PORT"
+
+          # --delete keeps the remote free of files dropped from the build (old
+          # hashed assets, removed pages). node_modules lives alongside dist/ and
+          # is never in the upload set, so it is untouched.
+          rsync -rlptz --delete --itemize-changes \
+            -e "$ssh_cmd" \
+            dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/dist/" | tee /tmp/rsync-dist.log
+
+          rsync -rlptz --itemize-changes \
+            -e "$ssh_cmd" \
+            package.json pnpm-lock.yaml .nvmrc \
+            "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/" | tee /tmp/rsync-meta.log
+
+          # Static pages are read from disk per request, so content-only deploys
+          # go live immediately. Only a changed server bundle needs a restart.
+          if grep -qE '^[<>ch].* server/' /tmp/rsync-dist.log; then
+            echo "server_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "server_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if grep -qE '^[<>ch].* (package\.json|pnpm-lock\.yaml)$' /tmp/rsync-meta.log; then
+            echo "deps_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deps_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install production dependencies on the server
+        if: steps.upload.outputs.deps_changed == 'true'
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "cd '$DEPLOY_PATH' && corepack pnpm install --prod --frozen-lockfile"
+
+      - name: Restart the application
+        if: steps.upload.outputs.server_changed == 'true' || steps.upload.outputs.deps_changed == 'true'
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          RESTART_COMMAND: ${{ vars.RESTART_COMMAND }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RESTART_COMMAND" ]; then
+            echo "::warning::Server code changed but no RESTART_COMMAND is configured — restart the Node.js app from the Infomaniak Manager to pick it up. Static content is already live."
+            echo "### ⚠️ Restart required" >> "$GITHUB_STEP_SUMMARY"
+            echo "The server bundle changed. Click **Restart** on the Node.js app in the Infomaniak Manager." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "$RESTART_COMMAND"
+
+      - name: Verify the live site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 4 --retry-all-errors "$SITE_URL/")
+          echo "  $code  $SITE_URL/"
+          [ "$code" = "200" ] || { echo "::error::Live site returned $code after deploy."; exit 1; }
+          echo "### ✅ Deployed to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
